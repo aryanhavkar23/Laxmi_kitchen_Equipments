@@ -1,0 +1,135 @@
+.sidebar {
+  position: fixed;
+  top: 60px;
+  left: 0;
+  bottom: 0;
+  background: #004858;
+  z-index: 1050;
+  padding: 12px 8px;
+  box-sizing: border-box;
+  overflow-x: hidden;
+  overflow-y: auto;
+  transition: width 260ms ease;
+}
+
+.collapsed {
+  width: 68px;
+}
+
+.expanded {
+  width: 250px;
+}
+
+.sidebarHeader {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 12px;
+  height: 48px;
+  margin-bottom: 15px;
+  padding: 0 4px;
+}
+
+.collapsed .sidebarHeader {
+  justify-content: center;
+  padding: 0;
+}
+
+.toggleButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 42px;
+  width: 42px;
+  height: 42px;
+  border: none;
+  border-radius: 7px;
+  background: transparent;
+  color: #ffffff;
+  cursor: pointer;
+}
+
+.toggleButton:hover {
+  background: rgba(255, 255, 255, 0.13);
+}
+
+.menuTitle {
+  color: #a9c7cc;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  white-space: nowrap;
+}
+
+.navigation {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.menuItem {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 13px;
+  border: none;
+  border-radius: 7px;
+  background: transparent;
+  color: #e6f0f1;
+  cursor: pointer;
+  text-align: left;
+  white-space: nowrap;
+  transition: background-color 150ms ease;
+}
+
+.collapsed .menuItem {
+  justify-content: center;
+  padding: 10px 0;
+}
+
+.menuIcon {
+  flex-shrink: 0;
+}
+
+.menuText {
+  font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.menuItem:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.active {
+  background: #f8a800;
+  color: #163238;
+  font-weight: 600;
+}
+
+.active:hover {
+  background: #f8a800;
+}
+
+.sidebar::-webkit-scrollbar {
+  width: 4px;
+}
+
+.sidebar::-webkit-scrollbar-thumb {
+  background: #6b969e;
+  border-radius: 10px;
+}
+
+@media (max-width: 768px) {
+  .sidebar {
+    top: 70px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sidebar {
+    transition: none;
+  }
+}

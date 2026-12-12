@@ -1,0 +1,167 @@
+
+.quotations {
+  min-height: calc(100vh - 82px);
+  padding: 30px;
+  background: #f4f8f7;
+}
+
+.pageHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 28px;
+}
+
+.pageHeader h1 {
+  color: #163238;
+  font-size: 28px;
+  margin-bottom: 8px;
+}
+
+.pageHeader p {
+  color: #617579;
+  font-size: 15px;
+}
+
+.addButton {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 18px;
+  border: none;
+  border-radius: 7px;
+  background: #006070;
+  color: white;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.addButton:hover {
+  background: #004858;
+}
+
+.tableCard {
+  background: white;
+  border: 1px solid #d8e5e2;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.tableHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  padding: 22px;
+}
+
+.tableHeader h3 {
+  color: #163238;
+  font-size: 18px;
+}
+
+.searchBox {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  border: 1px solid #d8e5e2;
+  border-radius: 7px;
+  color: #617579;
+}
+
+.searchBox input {
+  width: 210px;
+  border: none;
+  outline: none;
+  font-size: 14px;
+}
+
+.tableWrapper {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.tableWrapper table {
+  width: 100%;
+  border-collapse: collapse;
+  white-space: nowrap;
+}
+
+.tableWrapper th {
+  padding: 15px 20px;
+  background: #f4f8f7;
+  color: #617579;
+  text-align: left;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.tableWrapper td {
+  padding: 17px 20px;
+  border-top: 1px solid #e7efed;
+  color: #163238;
+  font-size: 14px;
+}
+
+.status {
+  display: inline-block;
+  padding: 6px 11px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.sent {
+  background: #e1f2f3;
+  color: #006070;
+}
+
+.pending {
+  background: #fff3d6;
+  color: #a56b00;
+}
+
+.approved {
+  background: #e0f3e7;
+  color: #217a43;
+}
+
+.rejected {
+  background: #fde8e7;
+  color: #b33a35;
+}
+
+.viewButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  background: transparent;
+  color: #006070;
+  cursor: pointer;
+}
+
+.noData {
+  text-align: center;
+  padding: 30px !important;
+  color: #617579 !important;
+}
+
+@media (max-width: 650px) {
+  .quotations {
+    padding: 18px;
+  }
+
+  .pageHeader,
+  .tableHeader {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .searchBox,
+  .searchBox input {
+    width: 100%;
+  }
+}

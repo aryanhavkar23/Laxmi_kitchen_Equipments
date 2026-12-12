@@ -1,0 +1,24 @@
+{
+  "sidebarMenu": [
+    {
+      "name": "Dashboard",
+      "icon": "LayoutDashboard"
+    },
+    {
+      "name": "Customers",
+      "icon": "Users"
+    },
+    {
+      "name": "Products",
+      "icon": "Package"
+    },
+    {
+      "name": "Pricing",
+      "icon": "IndianRupee"
+    },
+    {
+      "name": "Quotations",
+      "icon": "FileText"
+    }
+  ]
+}

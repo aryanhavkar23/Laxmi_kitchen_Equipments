@@ -1,0 +1,194 @@
+.navbar {
+  width: 100%;
+  height: 60px;
+  background: #006070;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 28px;
+  box-sizing: border-box;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 1100;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+}
+
+/* Logo */
+
+.logoSection {
+  display: flex;
+  align-items: center;
+  min-width: 230px;
+}
+
+.logo {
+  width: 190px;
+  max-height: 60px;
+  object-fit: contain;
+}
+
+/* Search */
+
+.searchSection {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  padding: 0 30px;
+}
+
+.searchInput {
+  width: 100%;
+  max-width: 480px;
+  height: 40px;
+  border: none;
+  outline: none;
+  border-radius: 7px;
+  padding: 0 16px;
+  font-size: 14px;
+  background: white;
+  color: #163238;
+}
+
+/* Right Section */
+
+.rightSection {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.notificationButton {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  font-size: 21px;
+}
+
+/* Profile */
+
+.profileWrapper {
+  position: relative;
+}
+
+.profileButton {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  color: white;
+}
+
+.avatar {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: #f8a800;
+  color: #163238;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  font-size: 17px;
+}
+
+.profileInfo {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.adminName {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.adminRole {
+  font-size: 11px;
+  color: #d0e4e7;
+}
+
+.dropdownArrow {
+  font-size: 18px;
+}
+
+/* Dropdown */
+
+.dropdownMenu {
+  position: absolute;
+  top: 52px;
+  right: 0;
+  width: 180px;
+  background: white;
+  border-radius: 7px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+  padding: 7px 0;
+  z-index: 1200;
+}
+
+.dropdownMenu button {
+  width: 100%;
+  padding: 11px 15px;
+  text-align: left;
+  border: none;
+  background: white;
+  color: #163238;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+.dropdownMenu button:hover {
+  background: #f0f6f5;
+}
+
+.logoutButton {
+  color: #d93025 !important;
+}
+
+/* Responsive */
+
+@media (max-width: 768px) {
+  .navbar {
+    height: 70px;
+    padding: 0 12px;
+  }
+
+  .logoSection {
+    min-width: auto;
+  }
+
+  .logo {
+    width: 130px;
+    max-height: 48px;
+  }
+
+  .searchSection {
+    padding: 0 10px;
+  }
+
+  .searchInput {
+    max-width: 220px;
+    height: 35px;
+  }
+
+  .rightSection {
+    gap: 8px;
+  }
+
+  .adminRole,
+  .dropdownArrow {
+    display: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .searchSection {
+    display: none;
+  }
+
+  .logo {
+    width: 115px;
+  }
+}
