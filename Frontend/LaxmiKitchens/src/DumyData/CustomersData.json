@@ -1,0 +1,137 @@
+
+{
+  "customers": [
+    {
+      "id": "CUS-001",
+      "companyName": "ABC Traders",
+      "email": "abo@abc.com",
+      "phone": "+91 98765 43210",
+      "address": "123 Business Park, Mumbai - 400001",
+      "gstNo": "",
+      "contactPerson": "",
+      "customerType": "",
+      "status": "Active",
+      "remarks": "",
+      "documents": [],
+      "workflow": {
+        "quotation": "Sent",
+        "purchaseOrder": "Received",
+        "advancedPayment": {
+          "status": "Pending",
+          "amount": 50000
+        },
+        "productDelivery": "Not Yet"
+      }
+    },
+    {
+      "id": "CUS-002",
+      "companyName": "Sunrise Restaurant",
+      "email": "sunrise@gmail.com",
+      "phone": "",
+      "address": "",
+      "gstNo": "",
+      "contactPerson": "",
+      "customerType": "",
+      "status": "Active",
+      "remarks": "",
+      "documents": [],
+      "workflow": {
+        "quotation": "",
+        "purchaseOrder": "",
+        "advancedPayment": {
+          "status": "",
+          "amount": 0
+        },
+        "productDelivery": ""
+      }
+    },
+    {
+      "id": "CUS-003",
+      "companyName": "Global Catering Co.",
+      "email": "global@catering.com",
+      "phone": "",
+      "address": "",
+      "gstNo": "",
+      "contactPerson": "",
+      "customerType": "",
+      "status": "Active",
+      "remarks": "",
+      "documents": [],
+      "workflow": {
+        "quotation": "",
+        "purchaseOrder": "",
+        "advancedPayment": {
+          "status": "",
+          "amount": 0
+        },
+        "productDelivery": ""
+      }
+    },
+    {
+      "id": "CUS-004",
+      "companyName": "Priya Kitchen Store",
+      "email": "priya@kitchen.com",
+      "phone": "",
+      "address": "",
+      "gstNo": "",
+      "contactPerson": "",
+      "customerType": "",
+      "status": "Active",
+      "remarks": "",
+      "documents": [],
+      "workflow": {
+        "quotation": "",
+        "purchaseOrder": "",
+        "advancedPayment": {
+          "status": "",
+          "amount": 0
+        },
+        "productDelivery": ""
+      }
+    },
+    {
+      "id": "CUS-005",
+      "companyName": "Royal Foods Ltd.",
+      "email": "royal@foods.com",
+      "phone": "",
+      "address": "",
+      "gstNo": "",
+      "contactPerson": "",
+      "customerType": "",
+      "status": "Active",
+      "remarks": "",
+      "documents": [],
+      "workflow": {
+        "quotation": "",
+        "purchaseOrder": "",
+        "advancedPayment": {
+          "status": "",
+          "amount": 0
+        },
+        "productDelivery": ""
+      }
+    },
+    {
+      "id": "CUS-006",
+      "companyName": "Fresh Bites",
+      "email": "fresh@bites.com",
+      "phone": "",
+      "address": "",
+      "gstNo": "",
+      "contactPerson": "",
+      "customerType": "",
+      "status": "Inactive",
+      "remarks": "",
+      "documents": [],
+      "workflow": {
+        "quotation": "",
+        "purchaseOrder": "",
+        "advancedPayment": {
+          "status": "",
+          "amount": 0
+        },
+        "productDelivery": ""
+      }
+    }
+  ]
+}

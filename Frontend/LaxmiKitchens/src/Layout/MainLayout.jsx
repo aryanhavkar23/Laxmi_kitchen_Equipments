@@ -6,6 +6,7 @@ import Sidebar from "../components/sidebar";
 import Dashboard from "../pages/dashboard";
 import Quotations from "../pages/quotations";
 import Products from "../pages/products";
+import Customers from "../pages/customers";
 
 import styles from "../Styles/MainLayout.module.css";
 
@@ -15,12 +16,7 @@ const MainLayout = () => {
 
   const pages = {
     Dashboard: <Dashboard />,
-    Customers: (
-      <div className={styles.placeholderPage}>
-        <h1>Customers</h1>
-        <p>Customer management page is coming soon.</p>
-      </div>
-    ),
+    Customers: <Customers />,
     Products: <Products />,
     Pricing: (
       <div className={styles.placeholderPage}>

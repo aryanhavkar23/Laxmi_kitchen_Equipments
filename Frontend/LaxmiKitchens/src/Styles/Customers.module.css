@@ -1,0 +1,747 @@
+
+.customers {
+  padding: 30px 26px;
+  color: #163238;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* ---------- Page Header ---------- */
+
+.pageHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.pageHeader h1 {
+  margin: 0;
+  font-size: 26px;
+  font-weight: 700;
+  color: #163238;
+}
+
+.pageHeader p {
+  margin: 6px 0 0;
+  color: #617579;
+  font-size: 14px;
+}
+
+.addButton,
+.saveButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 18px;
+  border: none;
+  border-radius: 7px;
+  background: #006070;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.addButton:hover,
+.saveButton:hover {
+  background: #004858;
+}
+
+/* ---------- Customer List ---------- */
+
+.tableCard,
+.formCard,
+.detailsCard {
+  background: #fff;
+  border: 1px solid #d8e5e2;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.tableHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 20px;
+  border-bottom: 1px solid #d8e5e2;
+}
+
+.tableHeader h3 {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 650;
+  color: #163238;
+}
+
+.tableActions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.searchBox {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: 250px;
+  padding: 9px 12px;
+  border: 1px solid #d8e5e2;
+  border-radius: 7px;
+  color: #617579;
+  background: #fff;
+}
+
+.searchBox:focus-within {
+  border-color: #006070;
+  box-shadow: 0 0 0 2px rgba(0, 96, 112, 0.1);
+}
+
+.searchBox input {
+  width: 100%;
+  border: none;
+  outline: none;
+  font-size: 13px;
+  color: #163238;
+  background: transparent;
+}
+
+.searchBox input::placeholder {
+  color: #89999b;
+}
+
+.statusFilter {
+  min-width: 125px;
+  padding: 10px 12px;
+  border: 1px solid #d8e5e2;
+  border-radius: 7px;
+  outline: none;
+  background: #fff;
+  color: #163238;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.statusFilter:focus {
+  border-color: #006070;
+}
+
+/* ---------- Table ---------- */
+
+.tableWrapper {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.tableWrapper table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.tableWrapper th {
+  padding: 14px 20px;
+  background: #f4f8f7;
+  color: #617579;
+  font-size: 12px;
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+.tableWrapper td {
+  padding: 16px 20px;
+  border-top: 1px solid #edf2f1;
+  color: #344d51;
+  font-size: 13px;
+}
+
+.companyName {
+  font-weight: 600;
+  color: #163238;
+}
+
+.status {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 11px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.active {
+  background: #e5f4ec;
+  color: #237447;
+}
+
+.inactive {
+  background: #fcebea;
+  color: #b33b35;
+}
+
+.viewButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 12px;
+  border: 1px solid #b9d4d5;
+  border-radius: 6px;
+  background: #fff;
+  color: #006070;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.viewButton:hover {
+  background: #edf6f5;
+}
+
+.noData {
+  padding: 35px 20px !important;
+  text-align: center;
+  color: #89999b !important;
+}
+
+.pagination {
+  padding: 15px 20px;
+  border-top: 1px solid #edf2f1;
+  color: #617579;
+  font-size: 12px;
+}
+
+/* ---------- Add Customer Form ---------- */
+
+.formCard {
+  padding: 24px;
+}
+
+.formSection {
+  margin-bottom: 28px;
+}
+
+.formSection h3 {
+  margin: 0 0 20px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #e5eeec;
+  color: #163238;
+  font-size: 17px;
+  font-weight: 650;
+}
+
+.formGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.formGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.fullWidth {
+  grid-column: 1 / -1;
+}
+
+.formGroup label {
+  color: #344d51;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.formGroup label span {
+  color: #c63e38;
+}
+
+.formGroup input,
+.formGroup select,
+.formGroup textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 11px 12px;
+  border: 1px solid #d8e5e2;
+  border-radius: 7px;
+  outline: none;
+  background: #fff;
+  color: #163238;
+  font-family: inherit;
+  font-size: 13px;
+}
+
+.formGroup input:focus,
+.formGroup select:focus,
+.formGroup textarea:focus {
+  border-color: #006070;
+  box-shadow: 0 0 0 2px rgba(0, 96, 112, 0.1);
+}
+
+.formGroup textarea {
+  min-height: 90px;
+  resize: vertical;
+}
+
+.inputError {
+  border-color: #c63e38 !important;
+}
+
+.errorText {
+  color: #c63e38;
+  font-size: 12px;
+}
+
+.formFooter {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding-top: 20px;
+  border-top: 1px solid #e5eeec;
+}
+
+.formFooterActions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.backButton,
+.resetButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 10px 16px;
+  border: 1px solid #d8e5e2;
+  border-radius: 7px;
+  background: #fff;
+  color: #344d51;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.backButton:hover,
+.resetButton:hover {
+  background: #f4f8f7;
+}
+
+/* ---------- Success Confirmation ---------- */
+
+.successCard {
+  max-width: 600px;
+  margin: 50px auto;
+  padding: 40px 28px;
+  border: 1px solid #d8e5e2;
+  border-radius: 12px;
+  background: #fff;
+  text-align: center;
+}
+
+.successIcon {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 58px;
+  height: 58px;
+  margin: 0 auto 18px;
+  border-radius: 50%;
+  background: #e5f4ec;
+  color: #237447;
+}
+
+.successCard h2 {
+  margin: 0 0 10px;
+  color: #163238;
+  font-size: 22px;
+}
+
+.successCard p {
+  margin: 0;
+  color: #617579;
+  font-size: 14px;
+}
+
+.successActions {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 26px;
+}
+
+.addAnotherButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 10px 16px;
+  border: 1px solid #006070;
+  border-radius: 7px;
+  background: #fff;
+  color: #006070;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.addAnotherButton:hover {
+  background: #edf6f5;
+}
+
+/* ---------- Customer Details ---------- */
+
+.detailsCard {
+  margin-bottom: 22px;
+  padding: 24px;
+  overflow: visible;
+}
+
+.detailsHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 25px;
+}
+
+.sectionTitle {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.sectionTitle h3 {
+  margin: 0;
+  color: #163238;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.sectionTitle p {
+  margin: 5px 0 0;
+  color: #617579;
+  font-size: 12px;
+}
+
+.sectionIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  border-radius: 10px;
+  background: #e8f3f2;
+  color: #006070;
+}
+
+/* ---------- Company Information Cards ---------- */
+
+.customerInfoGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.infoCard {
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
+  min-width: 0;
+  padding: 17px;
+  border: 1px solid #e2ece9;
+  border-radius: 9px;
+  background: #fff;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.infoCard:hover {
+  border-color: #a9cbca;
+  background: #fbfdfc;
+}
+
+.infoIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 37px;
+  height: 37px;
+  flex-shrink: 0;
+  border-radius: 8px;
+  background: #edf6f5;
+  color: #006070;
+}
+
+.infoCard label {
+  display: block;
+  margin-bottom: 7px;
+  color: #617579;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.infoCard p {
+  margin: 0;
+  color: #163238;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.addressCard {
+  grid-column: 1 / -1;
+}
+
+/* ---------- Quotation View Button ---------- */
+
+.workflowViewButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 12px;
+  padding: 7px 12px;
+  border: 1px solid #006070;
+  border-radius: 6px;
+  background: #fff;
+  color: #006070;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.workflowViewButton:hover {
+  background: #006070;
+  color: #fff;
+}
+
+/* ---------- Workflow Cards ---------- */
+
+.workflowGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.workflowCard {
+  min-width: 0;
+  padding: 18px;
+  border: 1px solid #d8e5e2;
+  border-radius: 10px;
+  background: #fff;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.workflowCard:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 5px 16px rgba(22, 50, 56, 0.07);
+}
+
+.workflowTop {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 17px;
+}
+
+.workflowIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 43px;
+  height: 43px;
+  border-radius: 10px;
+  background: #e8f3f2;
+  color: #006070;
+}
+
+.workflowNumber {
+  color: #a5b7b4;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.workflowCard h4 {
+  margin: 0 0 7px;
+  color: #163238;
+  font-size: 14px;
+  font-weight: 650;
+}
+
+.workflowDescription {
+  margin: 0 0 17px;
+  color: #82918f;
+  font-size: 11px;
+}
+
+.workflowStatus {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding-top: 12px;
+  border-top: 1px solid #edf2f1;
+  color: #617579;
+  font-size: 12px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+/* Default: Pending indicator */
+
+.workflowDot {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #d5a34c;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+/* Sent, Received and Completed: Green tick */
+
+.workflowCard[data-status="Sent"] .workflowDot,
+.workflowCard[data-status="Received"] .workflowDot,
+.workflowCard[data-status="Completed"] .workflowDot {
+  background: #26965b;
+}
+
+.workflowCard[data-status="Sent"] .workflowDot::after,
+.workflowCard[data-status="Received"] .workflowDot::after,
+.workflowCard[data-status="Completed"] .workflowDot::after {
+  content: "✓";
+}
+
+/* Pending and Not Started: Amber circle */
+
+.workflowCard[data-status="Pending"] .workflowDot,
+.workflowCard[data-status="Not Started"] .workflowDot {
+  background: #d5a34c;
+}
+
+/* Rejected: Red cross */
+
+.workflowCard[data-status="Rejected"] .workflowDot {
+  background: #c63e38;
+}
+
+.workflowCard[data-status="Rejected"] .workflowDot::after {
+  content: "×";
+  font-size: 14px;
+}
+
+/* ---------- Responsive Layout ---------- */
+
+@media (max-width: 1000px) {
+  .workflowGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .customers {
+    padding: 22px 16px;
+  }
+
+  .tableHeader {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .tableActions {
+    width: 100%;
+    flex-wrap: wrap;
+  }
+
+  .searchBox {
+    flex: 1;
+    min-width: 160px;
+  }
+
+  .formCard,
+  .detailsCard {
+    padding: 18px;
+  }
+}
+
+@media (max-width: 650px) {
+  .customerInfoGrid,
+  .workflowGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .addressCard {
+    grid-column: auto;
+  }
+
+  .detailsCard {
+    padding: 17px;
+  }
+
+  .detailsHeader {
+    align-items: flex-start;
+  }
+
+  .sectionTitle {
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 550px) {
+  .pageHeader {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .pageHeader h1 {
+    font-size: 23px;
+  }
+
+  .addButton {
+    width: 100%;
+  }
+
+  .formGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .fullWidth {
+    grid-column: auto;
+  }
+
+  .formFooter {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .formFooterActions {
+    width: 100%;
+  }
+
+  .formFooterActions button {
+    flex: 1;
+  }
+
+  .successCard {
+    margin: 25px auto;
+    padding: 30px 18px;
+  }
+
+  .detailsHeader {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
