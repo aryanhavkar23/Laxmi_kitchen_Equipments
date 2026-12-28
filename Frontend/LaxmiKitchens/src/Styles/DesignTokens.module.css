@@ -1,0 +1,247 @@
+/* ==================================================
+   LAXMI KITCHEN EQUIPMENTS ERP
+   CENTRAL DESIGN TOKENS
+   Single reference for all screen design standards
+================================================== */
+
+:global(:root) {
+
+  /* 1. COLOURS */
+
+  --color-primary: #006070;
+  --color-primary-dark: #004858;
+  --color-page-background: #f4f8f7;
+  --color-card-background: #ffffff;
+
+  --color-text-primary: #163238;
+  --color-text-secondary: #617579;
+  --color-text-white: #ffffff;
+  --color-placeholder: #89999b;
+
+  --color-border: #d8e5e2;
+  --color-border-light: #edf2f1;
+
+  --color-hover: #E5F0F1;
+  --color-selected: #B8D5D8;
+
+
+  /* 2. FONT FAMILY */
+
+  --font-family-primary: Arial, Helvetica, sans-serif;
+
+
+  /* 3. PAGE HEADING */
+
+  --page-heading-font-size: 32px;
+  --page-heading-font-weight: 700;
+  --page-heading-color: #163238;
+  --page-heading-line-height: 1.2;
+
+  --page-heading-margin-top: 0px;
+  --page-heading-margin-bottom: 16px;
+
+  /* Shared vertical position for page headings */
+  --page-heading-offset-y: -16px;
+
+
+  /* 4. PAGE SUBHEADING / DESCRIPTION */
+
+  --page-subheading-font-size: 14px;
+  --page-subheading-font-weight: 400;
+  --page-subheading-color: #617579;
+  --page-subheading-line-height: 1.5;
+
+  --page-subheading-margin-top: 6px;
+  --page-subheading-margin-bottom: 16px;
+
+
+  /* 5. SECTION HEADINGS */
+
+  --section-heading-font-size: 18px;
+  --section-heading-font-weight: 650;
+  --section-heading-color: #163238;
+  --section-heading-line-height: 1.4;
+
+  --section-heading-margin-top: 0px;
+  --section-heading-margin-bottom: 16px;
+
+
+  /* 6. TABLE HEADINGS */
+
+  --table-heading-font-size: 14px;
+  --table-heading-font-weight: 650;
+  --table-heading-font-family: Arial, Helvetica, sans-serif;
+
+  --table-heading-text-color: #ffffff;
+  --table-heading-background: #006070;
+
+  --table-heading-line-height: 1.4;
+  --table-heading-padding-top: 16px;
+  --table-heading-padding-bottom: 16px;
+  --table-heading-padding-left: 20px;
+  --table-heading-padding-right: 20px;
+
+  --table-heading-border-width: 0px;
+  --table-heading-border-color: #006070;
+
+
+  /* 7. TABLE VALUES / DATA */
+
+  --table-value-font-size: 14px;
+  --table-value-font-weight: 400;
+  --table-value-font-family: Arial, Helvetica, sans-serif;
+
+  --table-value-text-color: #004858;
+  --table-value-background: #ffffff;
+
+  --table-value-line-height: 1.5;
+  --table-value-padding-top: 18px;
+  --table-value-padding-bottom: 18px;
+  --table-value-padding-left: 20px;
+  --table-value-padding-right: 20px;
+
+  --table-value-border-width: 1px;
+  --table-value-border-color: #edf2f1;
+
+
+  /* 8. FORM FIELD LABELS */
+
+  --field-label-font-size: 14px;
+  --field-label-font-weight: 600;
+  --field-label-font-family: Arial, Helvetica, sans-serif;
+
+  --field-label-color: #163238;
+  --field-label-line-height: 1.4;
+
+  --field-label-margin-bottom: 8px;
+
+
+  /* 9. FORM FIELD VALUES / INPUT TEXT */
+
+  --field-value-font-size: 14px;
+  --field-value-font-weight: 400;
+  --field-value-font-family: Arial, Helvetica, sans-serif;
+
+  --field-value-color: #163238;
+  --field-background: #ffffff;
+
+  --field-height: 40px;
+
+  --field-padding-top: 10px;
+  --field-padding-bottom: 10px;
+  --field-padding-left: 12px;
+  --field-padding-right: 12px;
+
+  --field-border-width: 1px;
+  --field-border-color: #d8e5e2;
+  --field-border-focus-color: #006070;
+  --field-border-radius: 6px;
+
+
+  /* 10. PLACEHOLDER TEXT */
+
+  --placeholder-font-size: 13px;
+  --placeholder-font-weight: 400;
+  --placeholder-color: #89999b;
+
+
+  /* 11. BUTTONS */
+
+  --button-font-size: 14px;
+  --button-font-weight: 600;
+  --button-font-family: Arial, Helvetica, sans-serif;
+
+  --button-text-color: #ffffff;
+  --button-background: #006070;
+  --button-hover-background: #004858;
+
+  --button-height: 38px;
+  --button-padding-top: 9px;
+  --button-padding-bottom: 9px;
+  --button-padding-left: 16px;
+  --button-padding-right: 16px;
+
+  --button-border-width: 1px;
+  --button-border-color: #006070;
+  --button-border-radius: 6px;
+
+
+  /* 12. SEARCH FIELD */
+
+  --search-font-size: 14px;
+  --search-font-weight: 400;
+  --search-text-color: #163238;
+
+  --search-height: 40px;
+  --search-padding-x: 12px;
+
+  --search-background: #ffffff;
+  --search-border-width: 1px;
+  --search-border-color: #d8e5e2;
+  --search-border-radius: 6px;
+
+
+  /* 13. PAGE SPACING */
+
+  --page-padding-top: 12px;
+  --page-padding-bottom: 12px;
+  --page-padding-left: 15px;
+  --page-padding-right: 15px;
+
+  --section-gap: 20px;
+  --form-field-gap: 16px;
+  --form-row-gap: 16px;
+
+
+  /* 14. CARDS / CONTAINERS */
+
+  --card-background: #ffffff;
+  --card-padding: 20px;
+  --card-border-width: 1px;
+  --card-border-color: #d8e5e2;
+  --card-border-radius: 10px;
+
+
+  /* 15. PAGINATION */
+
+  --pagination-font-size: 12px;
+  --pagination-font-weight: 400;
+  --pagination-text-color: #617579;
+
+  --pagination-button-size: 30px;
+  --pagination-active-background: #006070;
+  --pagination-active-color: #ffffff;
+  --pagination-border-color: #d8e5e2;
+
+
+  /* 16. BORDERS AND RADIUS */
+
+  --standard-border-width: 1px;
+  --standard-border-style: solid;
+
+  --radius-small: 4px;
+  --radius-medium: 6px;
+  --radius-large: 10px;
+
+
+  /* 17. INTERACTION STATES */
+
+  --hover-transition: 0.2s ease;
+  --focus-outline-color: #006070;
+  --disabled-background: #e9eeee;
+
+
+  /* 18. STANDARD BACK BUTTON */
+
+  --back-button-size: 34px;
+  --back-button-icon-size: 17px;
+  --back-button-heading-gap: 10px;
+
+
+  /* 19. MANAGED BY LABEL */
+
+  --managed-by-font-size: 15px;
+  --managed-by-min-height: 42px;
+  --managed-by-padding-x: 17px;
+  --managed-by-padding-y: 11px;
+}

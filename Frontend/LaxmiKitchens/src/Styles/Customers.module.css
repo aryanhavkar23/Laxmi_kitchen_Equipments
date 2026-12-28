@@ -1,33 +1,107 @@
 
+/* ---------- Main Customers Page ---------- */
+
 .customers {
-  padding: 30px 26px;
-  color: #163238;
   width: 100%;
+  min-height: calc(100vh - 82px);
+  padding:
+    var(--page-padding-top)
+    var(--page-padding-right)
+    var(--page-padding-bottom)
+    var(--page-padding-left);
+  background: var(--color-page-background);
+  color: var(--color-text-primary);
   box-sizing: border-box;
+  font-family: var(--font-family-primary);
 }
 
-/* ---------- Page Header ---------- */
+/* ---------- Shared Page Header ---------- */
 
-.pageHeader {
+.pageHeader,
+.detailsPageHeader {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 16px;
-  margin-bottom: 24px;
+  gap: 20px;
+  margin-top: 0;
+  margin-bottom: var(--page-heading-margin-bottom);
 }
 
-.pageHeader h1 {
-  margin: 0;
-  font-size: 26px;
-  font-weight: 700;
-  color: #163238;
+.pageHeader > h1,
+.pageHeadingGroup,
+.detailsHeadingGroup {
+  transform: translateY(var(--page-heading-offset-y));
 }
 
-.pageHeader p {
-  margin: 6px 0 0;
-  color: #617579;
-  font-size: 14px;
+.pageHeader h1,
+.detailsHeadingGroup h1 {
+  margin: var(--page-heading-margin-top) 0 var(--page-heading-margin-bottom);
+  color: var(--page-heading-color);
+  font-family: var(--font-family-primary);
+  font-size: var(--page-heading-font-size);
+  font-weight: var(--page-heading-font-weight);
+  line-height: var(--page-heading-line-height);
+  white-space: nowrap;
 }
+
+.pageHeadingGroup,
+.detailsHeadingGroup {
+  display: flex;
+  align-items: center;
+  gap: var(--back-button-heading-gap);
+  min-width: 0;
+}
+
+.pageHeadingGroup h1,
+.detailsHeadingGroup h1 {
+  margin-bottom: 0;
+}
+
+.pageHeaderActions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 14px;
+  flex: 1;
+}
+
+/* ---------- Search ---------- */
+
+.searchBox {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  max-width: 500px;
+  padding: 11px 14px;
+  border: var(--search-border-width) solid var(--search-border-color);
+  border-radius: var(--search-border-radius);
+  color: var(--color-primary);
+  background: var(--search-background);
+}
+
+.searchBox:focus-within {
+  border-color: var(--field-border-focus-color);
+  box-shadow: 0 0 0 2px rgba(0, 96, 112, 0.1);
+}
+
+.searchBox input {
+  width: 100%;
+  min-width: 0;
+  border: none;
+  outline: none;
+  font-family: var(--font-family-primary);
+  font-size: var(--search-font-size);
+  color: var(--search-text-color);
+  background: transparent;
+}
+
+.searchBox input::placeholder {
+  color: var(--placeholder-color);
+  font-size: var(--placeholder-font-size);
+}
+
+/* ---------- Buttons ---------- */
 
 .addButton,
 .saveButton {
@@ -35,102 +109,85 @@
   align-items: center;
   justify-content: center;
   gap: 8px;
-  padding: 11px 18px;
-  border: none;
-  border-radius: 7px;
-  background: #006070;
-  color: #fff;
-  font-size: 14px;
-  font-weight: 600;
+  min-height: var(--button-height);
+  padding:
+    var(--button-padding-top)
+    var(--button-padding-right)
+    var(--button-padding-bottom)
+    var(--button-padding-left);
+  border: var(--button-border-width) solid var(--button-border-color);
+  border-radius: var(--button-border-radius);
+  background: var(--button-background);
+  color: var(--button-text-color);
+  font-family: var(--button-font-family);
+  font-size: var(--button-font-size);
+  font-weight: var(--button-font-weight);
+  white-space: nowrap;
   cursor: pointer;
-  transition: background 0.2s ease;
+  transition: background var(--hover-transition);
 }
 
 .addButton:hover,
 .saveButton:hover {
-  background: #004858;
+  background: var(--button-hover-background);
 }
 
-/* ---------- Customer List ---------- */
-
-.tableCard,
-.formCard,
-.detailsCard {
-  background: #fff;
-  border: 1px solid #d8e5e2;
-  border-radius: 10px;
-  overflow: hidden;
-}
-
-.tableHeader {
-  display: flex;
-  justify-content: space-between;
+.detailsBackButton {
+  display: inline-flex;
   align-items: center;
-  gap: 16px;
-  padding: 20px;
-  border-bottom: 1px solid #d8e5e2;
+  justify-content: center;
+  width: var(--back-button-size);
+  height: var(--back-button-size);
+  min-width: var(--back-button-size);
+  padding: 0;
+  border: var(--standard-border-width) solid var(--color-border);
+  border-radius: var(--radius-medium);
+  background: var(--color-card-background);
+  color: var(--color-primary);
+  cursor: pointer;
+  transition: all var(--hover-transition);
 }
 
-.tableHeader h3 {
-  margin: 0;
-  font-size: 17px;
-  font-weight: 650;
-  color: #163238;
+.detailsBackButton:hover {
+  background: var(--color-hover);
+  border-color: var(--color-primary);
 }
 
-.tableActions {
-  display: flex;
+.detailsBackButton svg {
+  width: var(--back-button-icon-size);
+  height: var(--back-button-icon-size);
+}
+
+.backButton,
+.resetButton {
+  display: inline-flex;
   align-items: center;
-  gap: 12px;
-}
-
-.searchBox {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  width: 250px;
-  padding: 9px 12px;
-  border: 1px solid #d8e5e2;
+  justify-content: center;
+  gap: 7px;
+  padding: 10px 16px;
+  border: 1px solid var(--color-border);
   border-radius: 7px;
-  color: #617579;
-  background: #fff;
-}
-
-.searchBox:focus-within {
-  border-color: #006070;
-  box-shadow: 0 0 0 2px rgba(0, 96, 112, 0.1);
-}
-
-.searchBox input {
-  width: 100%;
-  border: none;
-  outline: none;
-  font-size: 13px;
-  color: #163238;
-  background: transparent;
-}
-
-.searchBox input::placeholder {
-  color: #89999b;
-}
-
-.statusFilter {
-  min-width: 125px;
-  padding: 10px 12px;
-  border: 1px solid #d8e5e2;
-  border-radius: 7px;
-  outline: none;
-  background: #fff;
-  color: #163238;
-  font-size: 13px;
+  background: var(--color-card-background);
+  color: #344d51;
+  font-size: 14px;
+  font-weight: 600;
   cursor: pointer;
 }
 
-.statusFilter:focus {
-  border-color: #006070;
+.backButton:hover,
+.resetButton:hover {
+  background: var(--color-page-background);
 }
 
-/* ---------- Table ---------- */
+/* ---------- Customer Table ---------- */
+
+.tableCard {
+  width: 100%;
+  overflow: hidden;
+  border: var(--card-border-width) solid var(--card-border-color);
+  border-radius: var(--card-border-radius);
+  background: var(--card-background);
+}
 
 .tableWrapper {
   width: 100%;
@@ -144,81 +201,156 @@
 }
 
 .tableWrapper th {
-  padding: 14px 20px;
-  background: #f4f8f7;
-  color: #617579;
-  font-size: 12px;
-  font-weight: 650;
+  padding:
+    var(--table-heading-padding-top)
+    var(--table-heading-padding-right)
+    var(--table-heading-padding-bottom)
+    var(--table-heading-padding-left);
+  background: var(--table-heading-background);
+  color: var(--table-heading-text-color);
+  font-family: var(--table-heading-font-family);
+  font-size: var(--table-heading-font-size);
+  font-weight: var(--table-heading-font-weight);
+  line-height: var(--table-heading-line-height);
   white-space: nowrap;
+  text-align: left;
 }
 
 .tableWrapper td {
-  padding: 16px 20px;
-  border-top: 1px solid #edf2f1;
-  color: #344d51;
-  font-size: 13px;
+  padding:
+    var(--table-value-padding-top)
+    var(--table-value-padding-right)
+    var(--table-value-padding-bottom)
+    var(--table-value-padding-left);
+  border-top: var(--table-value-border-width) solid var(--table-value-border-color);
+  color: var(--table-value-text-color);
+  font-family: var(--table-value-font-family);
+  font-size: var(--table-value-font-size);
+  font-weight: var(--table-value-font-weight);
+  line-height: var(--table-value-line-height);
+  text-align: left;
 }
 
 .companyName {
-  font-weight: 600;
-  color: #163238;
+  font-size: var(--table-value-font-size);
+  font-weight: 700;
+  color: var(--color-primary-dark);
 }
 
-.status {
-  display: inline-flex;
-  align-items: center;
-  padding: 5px 11px;
-  border-radius: 20px;
-  font-size: 12px;
-  font-weight: 600;
+.clickableRow {
+  cursor: pointer;
+  transition: background-color var(--hover-transition);
 }
 
-.active {
-  background: #e5f4ec;
-  color: #237447;
+.clickableRow:hover {
+  background-color: var(--color-hover);
 }
 
-.inactive {
-  background: #fcebea;
-  color: #b33b35;
+.clickableRow.selectedRow,
+.clickableRow.selectedRow:hover {
+  background-color: var(--color-selected);
 }
+
+/* ---------- View Button ---------- */
 
 .viewButton {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 6px;
-  padding: 7px 12px;
-  border: 1px solid #b9d4d5;
+  padding: 7px 13px;
+  border: 1px solid var(--color-primary);
   border-radius: 6px;
-  background: #fff;
-  color: #006070;
-  font-size: 12px;
+  background: var(--color-card-background);
+  color: var(--color-primary);
+  font-size: 13px;
   font-weight: 600;
+  white-space: nowrap;
   cursor: pointer;
-  text-decoration: none;
+  transition: all var(--hover-transition);
 }
 
 .viewButton:hover {
-  background: #edf6f5;
+  background: var(--color-primary);
+  color: var(--color-text-white);
 }
 
 .noData {
   padding: 35px 20px !important;
   text-align: center;
-  color: #89999b !important;
+  color: var(--color-placeholder) !important;
+  font-size: 14px !important;
 }
+
+/* ---------- Pagination ---------- */
 
 .pagination {
-  padding: 15px 20px;
-  border-top: 1px solid #edf2f1;
-  color: #617579;
-  font-size: 12px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 17px 20px;
+  border-top: 1px solid var(--color-border-light);
 }
 
-/* ---------- Add Customer Form ---------- */
+.paginationControls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.pageArrow,
+.pageNumber {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 40px;
+  height: 40px;
+  padding: 0 10px;
+  border: 1px solid var(--pagination-border-color);
+  border-radius: 8px;
+  background: var(--color-card-background);
+  color: var(--color-primary-dark);
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--hover-transition);
+}
+
+.pageArrow:hover:not(:disabled),
+.pageNumber:hover:not(.activePage) {
+  background: #edf6f4;
+  border-color: var(--color-primary);
+}
+
+.pageArrow:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.activePage {
+  background: var(--pagination-active-background);
+  border-color: var(--pagination-active-background);
+  color: var(--pagination-active-color);
+}
+
+.pageIndicator {
+  flex-basis: 100%;
+  text-align: center;
+  color: var(--pagination-text-color);
+  font-size: var(--pagination-font-size);
+  font-weight: 500;
+  margin-top: 2px;
+}
+
+/* ---------- Legacy Add Customer Form Styles ---------- */
 
 .formCard {
   padding: 24px;
+  border: var(--card-border-width) solid var(--card-border-color);
+  border-radius: var(--card-border-radius);
+  background: var(--card-background);
 }
 
 .formSection {
@@ -229,9 +361,10 @@
   margin: 0 0 20px;
   padding-bottom: 12px;
   border-bottom: 1px solid #e5eeec;
-  color: #163238;
-  font-size: 17px;
-  font-weight: 650;
+  color: var(--section-heading-color);
+  font-size: var(--section-heading-font-size);
+  font-weight: var(--section-heading-font-weight);
+  line-height: var(--section-heading-line-height);
 }
 
 .formGrid {
@@ -251,9 +384,10 @@
 }
 
 .formGroup label {
-  color: #344d51;
-  font-size: 13px;
-  font-weight: 600;
+  color: var(--field-label-color);
+  font-size: var(--field-label-font-size);
+  font-weight: var(--field-label-font-weight);
+  line-height: var(--field-label-line-height);
 }
 
 .formGroup label span {
@@ -265,21 +399,31 @@
 .formGroup textarea {
   width: 100%;
   box-sizing: border-box;
-  padding: 11px 12px;
-  border: 1px solid #d8e5e2;
-  border-radius: 7px;
+  padding:
+    var(--field-padding-top)
+    var(--field-padding-right)
+    var(--field-padding-bottom)
+    var(--field-padding-left);
+  border: var(--field-border-width) solid var(--field-border-color);
+  border-radius: var(--field-border-radius);
   outline: none;
-  background: #fff;
-  color: #163238;
-  font-family: inherit;
-  font-size: 13px;
+  background: var(--field-background);
+  color: var(--field-value-color);
+  font-family: var(--field-value-font-family);
+  font-size: var(--field-value-font-size);
 }
 
 .formGroup input:focus,
 .formGroup select:focus,
 .formGroup textarea:focus {
-  border-color: #006070;
+  border-color: var(--field-border-focus-color);
   box-shadow: 0 0 0 2px rgba(0, 96, 112, 0.1);
+}
+
+.formGroup input::placeholder,
+.formGroup textarea::placeholder {
+  color: var(--placeholder-color);
+  font-size: var(--placeholder-font-size);
 }
 
 .formGroup textarea {
@@ -293,12 +437,12 @@
 
 .errorText {
   color: #c63e38;
-  font-size: 12px;
+  font-size: 13px;
 }
 
 .formFooter {
   display: flex;
-  justify-content: space-between;
+  justify-content: flex-end;
   align-items: center;
   gap: 12px;
   padding-top: 20px;
@@ -311,25 +455,131 @@
   gap: 10px;
 }
 
-.backButton,
-.resetButton {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 7px;
-  padding: 10px 16px;
-  border: 1px solid #d8e5e2;
-  border-radius: 7px;
-  background: #fff;
-  color: #344d51;
-  font-size: 13px;
-  font-weight: 600;
-  cursor: pointer;
+/* ---------- Editable Customer Information Cards ---------- */
+
+.addCustomerForm {
+  width: 100%;
 }
 
-.backButton:hover,
-.resetButton:hover {
-  background: #f4f8f7;
+.addFormTopActions {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  margin: 0 0 16px;
+}
+
+.editableInfoCard {
+  align-items: flex-start;
+}
+
+.editableInfoContent {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+  gap: 8px;
+}
+
+.editableInfoContent label {
+  display: block;
+  margin-bottom: 0;
+}
+
+.editableInfoContent label span {
+  color: #c63e38;
+}
+
+.editableInfoContent input,
+.editableInfoContent textarea {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  padding:
+    var(--field-padding-top)
+    var(--field-padding-right)
+    var(--field-padding-bottom)
+    var(--field-padding-left);
+  border: var(--field-border-width) solid var(--field-border-color);
+  border-radius: var(--field-border-radius);
+  outline: none;
+  background: var(--field-background);
+  color: var(--field-value-color);
+  font-family: var(--field-value-font-family);
+  font-size: var(--field-value-font-size);
+  line-height: 1.5;
+  transition:
+    border-color var(--hover-transition),
+    box-shadow var(--hover-transition);
+}
+
+.editableInfoContent input:focus,
+.editableInfoContent textarea:focus {
+  border-color: var(--field-border-focus-color);
+  box-shadow: 0 0 0 2px rgba(0, 96, 112, 0.1);
+}
+
+.editableInfoContent input::placeholder,
+.editableInfoContent textarea::placeholder {
+  color: var(--placeholder-color);
+  font-size: var(--placeholder-font-size);
+}
+
+.editableInfoContent textarea {
+  min-height: 90px;
+  resize: vertical;
+}
+
+.editableInfoContent .errorText {
+  margin-top: 0;
+}
+
+.editableInfoCard:focus-within {
+  border-color: var(--color-primary);
+  background: #fbfdfc;
+}
+
+.editableAddressCard {
+  grid-column: 1 / -1;
+}
+
+/* ---------- Company Information & Address Sub-Sections ---------- */
+
+.companyDetailsGroups {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  width: 100%;
+}
+
+.companySubSection {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 20px;
+  border: 1px solid #dce9e5;
+  border-radius: 10px;
+  background: #f7fbf9;
+}
+
+.companySubSectionHeading {
+  margin-bottom: 18px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #dce9e5;
+}
+
+.companySubSectionHeading h4 {
+  margin: 0;
+  color: var(--section-heading-color);
+  font-family: var(--font-family-primary);
+  font-size: 16px;
+  font-weight: 650;
+}
+
+.companySubSectionGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  width: 100%;
 }
 
 /* ---------- Success Confirmation ---------- */
@@ -338,9 +588,9 @@
   max-width: 600px;
   margin: 50px auto;
   padding: 40px 28px;
-  border: 1px solid #d8e5e2;
+  border: 1px solid var(--color-border);
   border-radius: 12px;
-  background: #fff;
+  background: var(--color-card-background);
   text-align: center;
 }
 
@@ -358,14 +608,14 @@
 
 .successCard h2 {
   margin: 0 0 10px;
-  color: #163238;
-  font-size: 22px;
+  color: var(--color-text-primary);
+  font-size: 24px;
 }
 
 .successCard p {
   margin: 0;
-  color: #617579;
-  font-size: 14px;
+  color: var(--color-text-secondary);
+  font-size: 15px;
 }
 
 .successActions {
@@ -381,11 +631,11 @@
   align-items: center;
   gap: 7px;
   padding: 10px 16px;
-  border: 1px solid #006070;
+  border: 1px solid var(--color-primary);
   border-radius: 7px;
-  background: #fff;
-  color: #006070;
-  font-size: 13px;
+  background: var(--color-card-background);
+  color: var(--color-primary);
+  font-size: 14px;
   font-weight: 600;
   cursor: pointer;
 }
@@ -394,54 +644,69 @@
   background: #edf6f5;
 }
 
-/* ---------- Customer Details ---------- */
+/* ==================================================
+   CUSTOMER DETAILS PAGE
+================================================== */
 
-.detailsCard {
-  margin-bottom: 22px;
-  padding: 24px;
-  overflow: visible;
-}
+/* ---------- Managed By ---------- */
 
-.detailsHeader {
-  display: flex;
-  justify-content: space-between;
+.managedBy {
+  display: inline-flex;
   align-items: center;
-  gap: 12px;
-  margin-bottom: 25px;
+  justify-content: center;
+  gap: 7px;
+  min-height: var(--managed-by-min-height);
+  box-sizing: border-box;
+  padding: var(--managed-by-padding-y) var(--managed-by-padding-x);
+  border: 1px solid var(--color-primary);
+  border-radius: var(--radius-medium);
+  background: var(--color-primary);
+  color: var(--color-text-white);
+  font-family: var(--font-family-primary);
+  font-size: var(--managed-by-font-size);
+  font-weight: 500;
+  white-space: nowrap;
 }
 
-.sectionTitle {
-  display: flex;
-  align-items: center;
-  gap: 12px;
+.managedBy span,
+.managedBy strong {
+  color: var(--color-text-white);
 }
 
-.sectionTitle h3 {
-  margin: 0;
-  color: #163238;
-  font-size: 17px;
+.managedBy strong {
   font-weight: 700;
 }
 
-.sectionTitle p {
-  margin: 5px 0 0;
-  color: #617579;
-  font-size: 12px;
+/* ---------- Customer Details Cards ---------- */
+
+.detailsCard {
+  margin-bottom: var(--section-gap);
+  padding: var(--card-padding);
+  overflow: visible;
+  border: var(--card-border-width) solid var(--card-border-color);
+  border-radius: var(--card-border-radius);
+  background: var(--card-background);
 }
 
-.sectionIcon {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 42px;
-  height: 42px;
-  flex-shrink: 0;
-  border-radius: 10px;
-  background: #e8f3f2;
-  color: #006070;
+/* ---------- Details Heading Bars ---------- */
+
+.detailsSectionHeading {
+  margin-bottom: 20px;
+  padding: 13px 18px;
+  border-radius: var(--radius-medium);
+  background: var(--color-primary);
 }
 
-/* ---------- Company Information Cards ---------- */
+.detailsSectionHeading h3 {
+  margin: 0;
+  color: var(--color-text-white);
+  font-family: var(--font-family-primary);
+  font-size: var(--section-heading-font-size);
+  font-weight: var(--section-heading-font-weight);
+  line-height: var(--section-heading-line-height);
+}
+
+/* ---------- Customer Information Grid ---------- */
 
 .customerInfoGrid {
   display: grid;
@@ -455,14 +720,16 @@
   gap: 13px;
   min-width: 0;
   padding: 17px;
-  border: 1px solid #e2ece9;
-  border-radius: 9px;
-  background: #fff;
-  transition: border-color 0.2s ease, background 0.2s ease;
+  border: var(--standard-border-width) solid var(--color-border);
+  border-radius: var(--radius-large);
+  background: var(--color-card-background);
+  transition:
+    border-color var(--hover-transition),
+    background var(--hover-transition);
 }
 
 .infoCard:hover {
-  border-color: #a9cbca;
+  border-color: var(--color-primary);
   background: #fbfdfc;
 }
 
@@ -473,23 +740,26 @@
   width: 37px;
   height: 37px;
   flex-shrink: 0;
-  border-radius: 8px;
-  background: #edf6f5;
-  color: #006070;
+  border-radius: var(--radius-medium);
+  background: var(--color-hover);
+  color: var(--color-primary);
 }
 
 .infoCard label {
   display: block;
   margin-bottom: 7px;
-  color: #617579;
-  font-size: 12px;
-  font-weight: 500;
+  color: var(--color-primary);
+  font-family: var(--field-label-font-family);
+  font-size: var(--field-label-font-size);
+  font-weight: var(--field-label-font-weight);
+  line-height: var(--field-label-line-height);
 }
 
 .infoCard p {
   margin: 0;
-  color: #163238;
-  font-size: 13px;
+  color: var(--color-primary-dark);
+  font-family: var(--field-value-font-family);
+  font-size: var(--field-value-font-size);
   font-weight: 600;
   line-height: 1.6;
   overflow-wrap: anywhere;
@@ -499,7 +769,7 @@
   grid-column: 1 / -1;
 }
 
-/* ---------- Quotation View Button ---------- */
+/* ---------- Workflow Styling Retained ---------- */
 
 .workflowViewButton {
   display: inline-flex;
@@ -508,23 +778,21 @@
   gap: 6px;
   margin-top: 12px;
   padding: 7px 12px;
-  border: 1px solid #006070;
+  border: 1px solid var(--color-primary);
   border-radius: 6px;
-  background: #fff;
-  color: #006070;
-  font-size: 13px;
+  background: var(--color-card-background);
+  color: var(--color-primary);
+  font-size: 14px;
   font-weight: 600;
   text-decoration: none;
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: all var(--hover-transition);
 }
 
 .workflowViewButton:hover {
-  background: #006070;
-  color: #fff;
+  background: var(--color-primary);
+  color: var(--color-text-white);
 }
-
-/* ---------- Workflow Cards ---------- */
 
 .workflowGrid {
   display: grid;
@@ -535,9 +803,9 @@
 .workflowCard {
   min-width: 0;
   padding: 18px;
-  border: 1px solid #d8e5e2;
+  border: 1px solid var(--color-border);
   border-radius: 10px;
-  background: #fff;
+  background: var(--color-card-background);
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
@@ -561,26 +829,26 @@
   height: 43px;
   border-radius: 10px;
   background: #e8f3f2;
-  color: #006070;
+  color: var(--color-primary);
 }
 
 .workflowNumber {
   color: #a5b7b4;
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 700;
 }
 
 .workflowCard h4 {
   margin: 0 0 7px;
-  color: #163238;
-  font-size: 14px;
+  color: var(--color-text-primary);
+  font-size: 16px;
   font-weight: 650;
 }
 
 .workflowDescription {
   margin: 0 0 17px;
   color: #82918f;
-  font-size: 11px;
+  font-size: 13px;
 }
 
 .workflowStatus {
@@ -588,14 +856,12 @@
   align-items: center;
   gap: 7px;
   padding-top: 12px;
-  border-top: 1px solid #edf2f1;
-  color: #617579;
-  font-size: 12px;
+  border-top: 1px solid var(--color-border-light);
+  color: var(--color-text-secondary);
+  font-size: 14px;
   font-weight: 600;
   overflow-wrap: anywhere;
 }
-
-/* Default: Pending indicator */
 
 .workflowDot {
   display: inline-flex;
@@ -606,12 +872,10 @@
   flex-shrink: 0;
   border-radius: 50%;
   background: #d5a34c;
-  color: #fff;
-  font-size: 11px;
+  color: var(--color-text-white);
+  font-size: 12px;
   font-weight: 700;
 }
-
-/* Sent, Received and Completed: Green tick */
 
 .workflowCard[data-status="Sent"] .workflowDot,
 .workflowCard[data-status="Received"] .workflowDot,
@@ -625,14 +889,10 @@
   content: "✓";
 }
 
-/* Pending and Not Started: Amber circle */
-
 .workflowCard[data-status="Pending"] .workflowDot,
 .workflowCard[data-status="Not Started"] .workflowDot {
   background: #d5a34c;
 }
-
-/* Rejected: Red cross */
 
 .workflowCard[data-status="Rejected"] .workflowDot {
   background: #c63e38;
@@ -640,7 +900,7 @@
 
 .workflowCard[data-status="Rejected"] .workflowDot::after {
   content: "×";
-  font-size: 14px;
+  font-size: 15px;
 }
 
 /* ---------- Responsive Layout ---------- */
@@ -652,8 +912,21 @@
 }
 
 @media (max-width: 768px) {
-  .customers {
-    padding: 22px 16px;
+  .pageHeader {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .pageHeaderActions {
+    width: 100%;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+  }
+
+  .searchBox {
+    flex: 1;
+    min-width: 180px;
+    max-width: none;
   }
 
   .tableHeader {
@@ -661,19 +934,13 @@
     flex-direction: column;
   }
 
-  .tableActions {
-    width: 100%;
-    flex-wrap: wrap;
-  }
-
-  .searchBox {
-    flex: 1;
-    min-width: 160px;
-  }
-
   .formCard,
   .detailsCard {
     padding: 18px;
+  }
+
+  .detailsPageHeader {
+    align-items: flex-start;
   }
 }
 
@@ -683,7 +950,8 @@
     grid-template-columns: 1fr;
   }
 
-  .addressCard {
+  .addressCard,
+  .editableAddressCard {
     grid-column: auto;
   }
 
@@ -691,23 +959,31 @@
     padding: 17px;
   }
 
-  .detailsHeader {
-    align-items: flex-start;
+  .detailsPageHeader {
+    gap: 14px;
   }
 
-  .sectionTitle {
-    align-items: flex-start;
+  .pagination {
+    padding: 14px 8px;
+  }
+
+  .pageArrow,
+  .pageNumber {
+    min-width: 34px;
+    height: 34px;
   }
 }
 
 @media (max-width: 550px) {
-  .pageHeader {
-    align-items: flex-start;
+  .pageHeaderActions {
+    width: 100%;
     flex-direction: column;
+    align-items: stretch;
   }
 
-  .pageHeader h1 {
-    font-size: 23px;
+  .searchBox {
+    width: 100%;
+    box-sizing: border-box;
   }
 
   .addButton {
@@ -735,13 +1011,375 @@
     flex: 1;
   }
 
+  .editableInfoCard {
+    padding: 14px;
+  }
+
   .successCard {
     margin: 25px auto;
     padding: 30px 18px;
   }
 
-  .detailsHeader {
+  .detailsPageHeader {
     align-items: flex-start;
     flex-direction: column;
   }
+
+  .managedBy {
+    flex-wrap: wrap;
+  }
+
+  /* Company sub-sections on small screens */
+
+  .companySubSection {
+    padding: 14px;
+  }
+
+  .companySubSectionGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ==================================================
+   COLUMN FILTERS
+   Company Name and Contact Person
+================================================== */
+
+/* Heading text and arrow stay on the same line */
+
+.filterableHeading {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  white-space: nowrap;
+}
+
+.columnFilter {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+}
+
+/* Unboxed arrow button */
+
+.filterTrigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 20px;
+  margin: 0;
+  padding: 0;
+  border: none;
+  border-radius: 0;
+  outline: none;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  line-height: 1;
+  box-shadow: none;
+}
+
+.filterTrigger:hover,
+.filterTrigger:focus-visible {
+  background: transparent;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.filterTrigger:focus-visible {
+  outline: 1px solid rgba(255, 255, 255, 0.65);
+  outline-offset: 2px;
+}
+
+.filterTrigger svg {
+  display: block;
+  width: 15px;
+  height: 15px;
+  transition: transform 0.15s ease;
+}
+
+.filterActive svg {
+  transform: rotate(180deg);
+}
+
+/* Dropdown is rendered in document.body using a portal.
+   Fixed positioning prevents clipping by table overflow. */
+
+.filterDropdown {
+  position: fixed;
+  z-index: 9999;
+  width: 250px;
+  max-width: calc(100vw - 24px);
+  max-height: min(360px, calc(100vh - 24px));
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  padding: 11px;
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: 9px;
+  background: var(--color-card-background);
+  color: var(--color-text-primary);
+  box-shadow: 0 10px 28px rgba(20, 45, 48, 0.2);
+  white-space: normal;
+}
+
+/* Dropdown heading */
+
+.filterDropdownHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 10px;
+  color: var(--color-text-primary);
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.filterCloseButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: 25px;
+  height: 25px;
+  padding: 0;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--color-text-secondary);
+  cursor: pointer;
+}
+
+.filterCloseButton:hover {
+  background: var(--color-hover);
+  color: var(--color-primary);
+}
+
+/* Dropdown search */
+
+.filterSearchBox {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex: 0 0 auto;
+  padding: 8px 9px;
+  border: 1px solid var(--field-border-color);
+  border-radius: 6px;
+  background: var(--field-background);
+  color: var(--color-primary);
+}
+
+.filterSearchBox:focus-within {
+  border-color: var(--field-border-focus-color);
+  box-shadow: 0 0 0 2px rgba(0, 96, 112, 0.1);
+}
+
+.filterSearchBox svg {
+  flex: 0 0 auto;
+}
+
+.filterSearchBox input {
+  width: 100%;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--field-value-color);
+  font-family: var(--font-family-primary);
+  font-size: 12px;
+}
+
+.filterSearchBox input::placeholder {
+  color: var(--placeholder-color);
+}
+
+/* Filter checkbox options */
+
+.filterOptions {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  max-height: 220px;
+  overflow-x: hidden;
+  overflow-y: auto;
+  margin: 8px 0;
+  padding: 0;
+}
+
+.filterOption {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+  padding: 7px 6px;
+  border-radius: 5px;
+  color: var(--color-text-primary);
+  font-family: var(--font-family-primary);
+  font-size: 12px;
+  cursor: pointer;
+  transition: background var(--hover-transition);
+}
+
+.filterOption:hover {
+  background: var(--color-hover);
+}
+
+.filterOption input {
+  flex: 0 0 auto;
+  width: 14px;
+  height: 14px;
+  margin: 0;
+  accent-color: var(--color-primary);
+  cursor: pointer;
+}
+
+.filterOption span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.filterNoResults {
+  margin: 9px 4px;
+  color: var(--color-placeholder);
+  font-size: 12px;
+}
+
+/* Dropdown footer */
+
+.filterDropdownFooter {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex: 0 0 auto;
+  padding-top: 9px;
+  border-top: 1px solid var(--color-border-light);
+}
+
+.filterClearButton,
+.filterApplyButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 66px;
+  padding: 7px 12px;
+  border-radius: 5px;
+  font-family: var(--font-family-primary);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--hover-transition);
+}
+
+.filterClearButton {
+  border: 1px solid var(--color-border);
+  background: var(--color-card-background);
+  color: var(--color-text-secondary);
+}
+
+.filterClearButton:hover {
+  background: var(--color-hover);
+  color: var(--color-primary);
+}
+
+.filterApplyButton {
+  border: 1px solid var(--color-primary);
+  background: var(--color-primary);
+  color: var(--color-text-white);
+}
+
+.filterApplyButton:hover {
+  background: var(--color-primary-dark);
+  border-color: var(--color-primary-dark);
+}
+
+/* Clear all active column filters */
+
+.clearAllFiltersButton {
+  flex: 0 0 auto;
+  padding: 8px 10px;
+  border: 0;
+  background: transparent;
+  color: var(--color-primary);
+  font-family: var(--font-family-primary);
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.clearAllFiltersButton:hover {
+  text-decoration: underline;
+}
+
+/* ---------- Address Lookup ---------- */
+
+.addressSelect {
+  width: 100%;
+  min-height: 40px;
+  padding: 9px 12px;
+  border: 1px solid var(--border-color, #d9e1e7);
+  border-radius: 7px;
+  background: #fff;
+  color: var(--text-primary, #263238);
+  font: inherit;
+  outline: none;
+  cursor: pointer;
+}
+
+.addressSelect:focus {
+  border-color: var(--primary-color, #168b75);
+}
+
+.addressSelect:disabled {
+  background: #f3f5f6;
+  cursor: not-allowed;
+}
+
+.localityDropdown {
+  position: relative;
+  width: 100%;
+  max-height: 180px;
+  overflow-y: auto;
+  margin-top: 5px;
+  border: 1px solid #d9e1e7;
+  border-radius: 7px;
+  background: #fff;
+  z-index: 20;
+}
+
+.localityOption {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+  width: 100%;
+  padding: 10px 12px;
+  border: none;
+  border-bottom: 1px solid #edf0f2;
+  background: #fff;
+  text-align: left;
+  cursor: pointer;
+}
+
+.localityOption:hover {
+  background: #f0f8f6;
+}
+
+.localityOption span {
+  font-size: 13px;
+  font-weight: 600;
+  color: #263238;
+}
+
+.localityOption small {
+  font-size: 11px;
+  color: #718096;
 }
